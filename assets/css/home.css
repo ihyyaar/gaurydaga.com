@@ -13,6 +13,11 @@
 /* ---------- the stage ---------- */
 .stage { position: relative; height: calc(1090 * var(--u) + 830vh); }
 .stage .pin { position: sticky; top: min(64px, calc(100vh - 905 * var(--u))); }
+/* on short screens the passport scales to the height too, so the big word never slips under the header */
+@media (min-width: 900px) {
+  .stage { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 96px) / 776)); }
+  .stage .frame { width: calc(1440 * var(--u)); }
+}
 
 .name, .word { line-height: .8; }
 .kicker { color: var(--red); line-height: 1; width: auto; white-space: nowrap; z-index: 3; }
@@ -122,7 +127,7 @@ html.opening .stage .kicker, html.opening .hello .one, html.opening .cue { anima
 .cbody { max-width: 1440px; margin: 0 auto; padding: calc(10 * var(--u)) 0 calc(80 * var(--u)) calc(120 * var(--u)); }
 /* contact: the whole frame fits one screen. Its unit shrinks with the window height as well as the width. */
 .contact { min-height: calc(100vh - 64px); display: flex; align-items: center; }
-.cframe { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 100px) / 880)); width: calc(1440 * var(--u)); }
+.cframe { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 100px) / 920)); width: calc(1440 * var(--u)); }
 /* the fields are pressed into the paper, the same way the big words are */
 .talk { font: 500 max(36px, calc(58 * var(--u)))/1 var(--serif); width: auto; white-space: nowrap; z-index: 1; }
 .cintro { font: 500 max(19px, calc(30 * var(--u)))/1.1 var(--serif); }
@@ -247,3 +252,12 @@ html.opening .stage .kicker, html.opening .hello .one, html.opening .cue { anima
 }
 @media (max-width: 420px) { .fields { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .word.stamped .ch { opacity: 1; } .seal.on { animation: none; opacity: .88; } }
+
+/* on short laptop screens the form scales with the frame too, so the whole contact page fits under the header */
+@media (min-width: 900px) {
+  .cf label { font-size: max(11px, calc(13 * var(--u))); letter-spacing: max(2px, calc(2.6 * var(--u))); }
+  .cf input, .cf textarea { font-size: max(15px, calc(17 * var(--u))); }
+  .cf input { min-height: 34px; }
+  .cf textarea { min-height: 70px; }
+  .sendbtn { min-height: 38px; }
+}

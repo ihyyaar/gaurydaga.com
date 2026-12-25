@@ -44,7 +44,7 @@ window.halftone = (() => {
     }
     const io = new IntersectionObserver(async es => {
       visible = es[0].isIntersecting;
-      if (visible && !started) { started = true; D = await load(opts.src); layout(); t0 = performance.now() - (opts.instant ? 6000 : 0); }
+      if (visible && !started) { started = true; cv._ht = load(opts.src); D = await cv._ht; layout(); if (window.siteReady) await window.siteReady; t0 = performance.now() - (opts.instant ? 6000 : 0); }
       if (visible && pts.length && !raf) raf = requestAnimationFrame(frame);
     }, { rootMargin: '120px' });
     io.observe(cv);

@@ -2,7 +2,7 @@
    Same layout and look as on the home page; scoped under .contact so it doesn't clash with project layers. */
 .contact { position: relative; min-height: calc(100vh - 64px); display: flex; align-items: center; }
 .contact .frame { position: relative; max-width: 1440px; margin: 0 auto; height: calc(var(--h) * var(--u)); }
-.contact .cframe { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 100px) / 880)); width: calc(1440 * var(--u)); }
+.contact .cframe { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 100px) / 920)); width: calc(1440 * var(--u)); }
 .contact .at { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w, 0) * var(--u)); height: auto; transform: none; margin: 0; }
 .contact .t13 { font-size: max(11px, calc(13 * var(--u))); }
 .contact .p300 { font-size: calc(300 * var(--u)); letter-spacing: calc(-3 * var(--u)); white-space: nowrap; width: auto; }
@@ -49,4 +49,13 @@
   .contact .sent { font-size: 30px; right: 0; bottom: 60px; }
   .contact .cframe .links { margin-top: 32px; }
   .contact .cstatus { position: static; margin-top: 4px; }
+}
+
+/* on short laptop screens the form scales with the frame too, so the whole contact page fits under the header */
+@media (min-width: 900px) {
+  .contact .cf label { font-size: max(11px, calc(13 * var(--u))); letter-spacing: max(2px, calc(2.6 * var(--u))); }
+  .contact .cf input, .contact .cf textarea { font-size: max(15px, calc(17 * var(--u))); }
+  .contact .cf input { min-height: 34px; }
+  .contact .cf textarea { min-height: 70px; }
+  .contact .sendbtn { min-height: 38px; }
 }

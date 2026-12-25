@@ -128,7 +128,7 @@
         ready(el).then(() => setTimeout(() => el.classList.add('in'), d));
       });
     }, { threshold: .15, rootMargin: '0px 0px -7% 0px' });
-    all.forEach(el => io.observe(el));
+    (window.siteReady || Promise.resolve()).then(() => all.forEach(el => io.observe(el)));
 
     // numbers in the testing results count up
     document.querySelectorAll('h2.at').forEach(h => {

@@ -1,3 +1,30 @@
+/* Loading sheet: a plain paper page with the name and a thin rule that fills as the page loads.
+   It lifts once the fonts, the images and the first halftone prints are ready, so nobody sees a half-built page.
+   Pages reached through the project-to-project transition skip it (html.arrive). CSS hides it after 9s whatever happens. */
+(() => {
+  const root = document.documentElement;
+  if (root.classList.contains('arrive') || root.classList.contains('lr')) { root.classList.add('lr'); window.siteReady = Promise.resolve(); return; }
+  const fontsOk = !!document.fonts;
+  if (fontsOk) document.fonts.load('500 15px Jost').then(() => root.classList.add('lf'), () => root.classList.add('lf')); else root.classList.add('lf');
+  const faces = ['400 1em Anton', '400 1em Jost', '500 1em Jost', '400 1em "Libre Bodoni"', '500 1em "Libre Bodoni"', 'italic 400 1em "Libre Bodoni"'];
+  const fonts = fontsOk ? Promise.all(faces.map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready) : Promise.resolve();
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
+  // progress: images that load up front, plus the fonts
+  const imgs = [...document.images].filter(i => i.loading !== 'lazy');
+  const total = imgs.length + 1; let done = 0;
+  const tick = () => { done++; root.style.setProperty('--lp', Math.min(.94, done / total).toFixed(3)); };
+  imgs.forEach(i => i.complete ? tick() : (i.addEventListener('load', tick, { once: true }), i.addEventListener('error', tick, { once: true })));
+  fonts.then(tick);
+  const frames = n => new Promise(r => { const f = () => (--n ? requestAnimationFrame(f) : r()); requestAnimationFrame(f); });
+  // halftone canvases already on screen (halftone.js keeps each canvas's data request on cv._ht)
+  const prints = () => Promise.all([...document.querySelectorAll('canvas[data-ht]')].map(c => c._ht).filter(Boolean)).catch(() => {});
+  const ready = Promise.all([fonts, loaded]).then(prints).then(() => frames(3)).then(() => new Promise(r => setTimeout(r, 80)));
+  window.siteReady = Promise.race([ready, new Promise(r => setTimeout(r, 8000))]).then(() => {
+    root.style.setProperty('--lp', 1);
+    root.classList.add('lr');
+  });
+})();
+
 /* Gaury Daga portfolio — shared motion.
    Every effect respects prefers-reduced-motion and works with touch. */
 (() => {
@@ -70,7 +97,7 @@
     document.addEventListener('opening', () => { opened = true; });
     const later = (el, d) => opened ? setTimeout(() => stamp(el), d) : document.addEventListener('opening', () => setTimeout(() => stamp(el), d), { once: true });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const d = first ? +(e.target.dataset.stampDelay || 0) : 0; d ? later(e.target, d) : stamp(e.target); io.unobserve(e.target); } }), { threshold: .3 });
-    stampEls.forEach(el => io.observe(el));
+    window.siteReady.then(() => stampEls.forEach(el => io.observe(el)));
   }
 
   /* Gentle rise for marked blocks */
@@ -78,6 +105,30 @@
   if (!reduce && rises.length) {
     rises.forEach(el => el.classList.add('rise'));
     const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-    rises.forEach(el => io2.observe(el));
+    window.siteReady.then(() => rises.forEach(el => io2.observe(el)));
+  }
+
+  /* Contact: the frame is sized to the screen, but the form has fixed-size labels and fields, so on short screens
+     the frame grows to hold the form and the reply line under it. When a reply appears, it is scrolled into view. */
+  const cframe = document.querySelector('.cframe'), cform = cframe && cframe.querySelector('form');
+  if (cform) {
+    const st = cform.querySelector('.cstatus');
+    const fit = () => {
+      cframe.style.removeProperty('--u'); cframe.style.removeProperty('height');
+      if (innerWidth < 900) return;
+      // shrink the whole frame a little at a time until the form and its reply line fit under the header
+      const avail = innerHeight - 64 - 20;
+      let u = cframe.offsetWidth / 1440;
+      const need = () => Math.max(cframe.offsetHeight, cform.offsetTop + cform.offsetHeight + (st && st.textContent ? st.offsetHeight + 26 : 70));
+      for (let i = 0; i < 10 && need() > avail; i++) { u *= .97; cframe.style.setProperty('--u', u + 'px'); }
+      const n = need(); if (n > cframe.offsetHeight) cframe.style.height = n + 'px';
+    };
+    fit(); addEventListener('resize', fit); window.siteReady.then(fit);
+    if (st) new MutationObserver(() => {
+      if (!st.textContent) return;
+      fit();
+      const b = st.getBoundingClientRect(), over = b.bottom + 24 - innerHeight;
+      if (over > 0) lenis ? lenis.scrollTo(scrollY + over) : scrollBy({ top: over, behavior: reduce ? 'auto' : 'smooth' });
+    }).observe(st, { childList: true, characterData: true, subtree: true });
   }
 })();

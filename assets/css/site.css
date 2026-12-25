@@ -130,6 +130,25 @@ p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- moving between pages: a soft crossfade instead of a hard cut (browsers that support it) ---------- */
+/* ---------- loading sheet (site.js lifts it once the page is ready) ---------- */
+@property --lp { syntax: '<number>'; inherits: true; initial-value: 0; }
+body::before, body::after { position: fixed; z-index: 10000; pointer-events: none; animation: sheetGone .4s 9s forwards; }
+body::before {
+  content: "Gaury Daga"; inset: 0; display: grid; place-items: center; padding-left: 6px;
+  background: var(--paper) url(../img/paper.jpg) repeat fixed; background-size: 600px;
+  font: 500 15px/1 var(--sans); letter-spacing: 6px; text-transform: uppercase; color: transparent;
+  transition: opacity .6s ease, visibility 0s linear .6s, color .35s ease;
+}
+body::after {
+  content: ""; left: 50%; top: 50%; width: 168px; height: 1px; margin: 20px 0 0 -84px; background: var(--ink);
+  transform: scaleX(var(--lp)); transform-origin: 0 50%;
+  transition: --lp .45s ease, opacity .3s ease, visibility 0s linear .6s;
+}
+html.lf body::before { color: var(--ink); }
+html.lr body::before, html.lr body::after { opacity: 0; visibility: hidden; }
+html.arrive body::before, html.arrive body::after { display: none; }
+@keyframes sheetGone { to { opacity: 0; visibility: hidden; } }
+
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

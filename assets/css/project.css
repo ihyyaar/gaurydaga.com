@@ -65,6 +65,7 @@ a.at { text-decoration: none; color: inherit; }
 .next .fsec:hover .next-pic { transform: scale(1.03); }
 .next .fsec:hover .nnum { --d: 1.8; }
 .next .nnum, .next .nextlink { white-space: nowrap; }
+@media (max-width: 1099px) { .next .nextlink { font-size: min(80px, 15.5vw) !important; } }
 
 /* ---------- the reading rail (numbers only), same spot on every project page ---------- */
 .rail {

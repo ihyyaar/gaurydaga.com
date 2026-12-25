@@ -317,7 +317,7 @@
   const imgs = [...document.querySelectorAll('.layers img')];
   const ready = Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
   const go = () => { if (root.classList.contains('opening')) return; root.classList.add('opening'); document.dispatchEvent(new Event('opening')); };
-  Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(go);
+  Promise.all([Promise.race([ready, new Promise(r => setTimeout(r, 2500))]), window.siteReady]).then(go);
 })();
 
 /* Work rows: breathing halftone thumbnails; hovering a row lifts the lens a little.
