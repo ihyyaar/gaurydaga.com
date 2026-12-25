@@ -1,0 +1,52 @@
+/* The contact section from the home page, for the end of a project page.
+   Same layout and look as on the home page; scoped under .contact so it doesn't clash with project layers. */
+.contact { position: relative; min-height: calc(100vh - 64px); display: flex; align-items: center; }
+.contact .frame { position: relative; max-width: 1440px; margin: 0 auto; height: calc(var(--h) * var(--u)); }
+.contact .cframe { --u: min(calc(min(100vw, 1440px) / 1440), calc((100vh - 100px) / 880)); width: calc(1440 * var(--u)); }
+.contact .at { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w, 0) * var(--u)); height: auto; transform: none; margin: 0; }
+.contact .t13 { font-size: max(11px, calc(13 * var(--u))); }
+.contact .p300 { font-size: calc(300 * var(--u)); letter-spacing: calc(-3 * var(--u)); white-space: nowrap; width: auto; }
+.contact .rule { height: 1px; background: var(--ink); }
+.contact .links { width: auto; }
+.contact .talk { font: 500 max(36px, calc(58 * var(--u)))/1 var(--serif); width: auto; white-space: nowrap; z-index: 1; }
+.contact .cintro { font: 500 max(19px, calc(30 * var(--u)))/1.1 var(--serif); }
+.contact .cform { position: absolute; display: flex; flex-direction: column; gap: calc(16 * var(--u)); }
+.contact .cf { display: flex; flex-direction: column; gap: calc(9 * var(--u)); }
+.contact .cf label { font: 500 13px/1 var(--sans); letter-spacing: 2.6px; text-transform: uppercase; }
+.contact .cf input, .contact .cf textarea {
+  font: 400 17px/1.45 var(--sans); color: var(--ink); width: 100%; box-sizing: border-box; border: 0; border-radius: 4px; outline: none; resize: none;
+  padding: 0 18px; height: calc(52 * var(--u)); min-height: 40px;
+  background: var(--press);
+  box-shadow: inset 2px 3px 4px rgba(23, 20, 15, .16), inset 1px 1px 1px rgba(23, 20, 15, .1), inset -1.5px -2px 2px rgba(255, 255, 255, .75), 1.5px 2px 1px rgba(255, 255, 255, .9);
+  transition: box-shadow .3s, background .3s;
+}
+.contact .cf textarea { height: calc(128 * var(--u)); min-height: 84px; padding: 12px 18px; }
+.contact .cf input:focus, .contact .cf textarea:focus { background: #e6e5e0; box-shadow: inset 2px 3px 4px rgba(23, 20, 15, .16), inset 0 0 0 1.5px var(--blue), 1.5px 2px 1px rgba(255, 255, 255, .9); }
+.contact .cf .bad { box-shadow: inset 2px 3px 4px rgba(23, 20, 15, .16), inset 0 0 0 1.5px var(--red), 1.5px 2px 1px rgba(255, 255, 255, .9); }
+.contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact .sendbtn { margin-top: calc(4 * var(--u)); height: calc(52 * var(--u)); min-height: 42px; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper); font: 500 14px/1 var(--sans); letter-spacing: 3px; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .9), 0 8px 16px -10px rgba(23, 20, 15, .5); transition: background .3s, transform .15s, box-shadow .15s; }
+.contact .sendbtn:hover { background: var(--blue); }
+.contact .sendbtn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .35); }
+.contact .sendbtn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.contact .sendbtn[disabled] { opacity: .55; cursor: wait; }
+.contact .cstatus { font-size: 15px; color: var(--muted); margin: 0; min-height: 1.4em; position: absolute; top: 100%; margin-top: 10px; }
+.contact .cstatus.err { color: var(--red); }
+.contact .sent { position: absolute; right: -2%; bottom: calc(40 * var(--u)); color: var(--red); border: 4px solid currentColor; border-radius: 12px; padding: 12px 22px; font: 400 44px/1 var(--num); letter-spacing: 2px; transform: rotate(-9deg); opacity: 0; pointer-events: none; mix-blend-mode: multiply; filter: url(#sealInk); }
+.contact .cform.done .sent { animation: arrive .55s cubic-bezier(.3, .9, .3, 1) both; }
+@keyframes arrive { 0% { opacity: 0; transform: rotate(-3deg) scale(1.7); } 55% { opacity: .95; transform: rotate(-10deg) scale(.96); } 100% { opacity: .9; transform: rotate(-9deg) scale(1); } }
+
+@media (max-width: 899px) {
+  .contact { min-height: 0; display: block; }
+  .contact .frame { height: auto; display: flex; flex-direction: column; }
+  .contact .cframe { width: auto; --u: calc(min(100vw, 1440px) / 1440); padding: 24px 16px 72px; }
+  .contact .at { position: static; width: auto; left: auto; top: auto; }
+  .contact .cframe .rule { margin: 12px 0 14px; }
+  .contact .cframe .press { font-size: 21vw; line-height: .8; }
+  .contact .talk { margin-top: -4vw; font-size: 40px; }
+  .contact .cintro { font-size: 21px; margin-top: 14px; }
+  .contact .cform { position: relative; margin-top: 30px; }
+  .contact .sent { font-size: 30px; right: 0; bottom: 60px; }
+  .contact .cframe .links { margin-top: 32px; }
+  .contact .cstatus { position: static; margin-top: 4px; }
+}

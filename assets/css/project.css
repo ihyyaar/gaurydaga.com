@@ -1,0 +1,248 @@
+/* Project pages. Layers are placed at their Figma positions on the 1440 frame (--x, --y, --w, --h in Figma px,
+   scaled by --u). Below 1100px they drop into one reading column. */
+
+@property --x { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --y { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --w { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --h { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --o { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --r { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.ppage { --ac: var(--fl); }
+.ppage main { overflow-x: clip; }
+
+.fband { position: relative; }
+.fsec { position: relative; width: calc(1440 * var(--u)); height: calc(var(--sh) * var(--u)); margin: 0 auto; }
+
+.at {
+  position: absolute; margin: 0;
+  left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  transform: rotate(var(--r));
+}
+.at.t { height: auto; font-size: calc(var(--fs) * var(--u)); }
+.at.t br + br { display: none; }
+.box > .at { position: absolute; }
+.pic { object-fit: contain; }
+canvas.at { display: block; }
+a.at { text-decoration: none; color: inherit; }
+
+/* ---------- hero ---------- */
+.hero .fsec { height: calc(998 * var(--u)); min-height: calc(100vh - 64px); }
+.hero .crumb { white-space: nowrap; }
+.hero .crumb .back { text-decoration: none; }
+.hero .crumb .back:hover { color: var(--ac); }
+.hero .hnum { white-space: nowrap; }
+.hero .hero-ht, .hero .hero-still { position: absolute; top: 0; right: calc((1440 - var(--x) - var(--w)) * var(--u) - max(0px, (100vw - 1440px) / 2)); left: auto; width: calc(var(--w) * var(--u) + max(0px, (100vw - 1440px) / 2)); height: max(calc((var(--h) + var(--y)) * var(--u)), calc(100vh - 64px)); mix-blend-mode: multiply; }
+.hero .scrollcue { text-decoration: none; }
+.hero .scrollcue:hover { color: var(--ac); }
+
+/* ---------- section rules, labels ---------- */
+.shape.hr { height: 1px !important; }
+
+/* ---------- 01 card and tags ---------- */
+.card { transform-origin: 50% 0; }
+.card .guil { opacity: 1; }
+.tag, [class*="Visa"] { background: transparent; }
+
+/* ---------- HMW band: full bleed ---------- */
+.hmw { color: var(--paper); }
+
+/* ---------- 05 dotted flow lines draw down as you read ---------- */
+.flowline { clip-path: inset(0 0 calc(100% * (1 - var(--draw, 0))) 0); }
+
+/* ---------- go deeper ---------- */
+.golink { text-decoration: none; }
+.golink .t:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.golink:hover { color: var(--ac); }
+.golink .t:last-child { transition: transform .35s; }
+.golink:hover p:last-child { transform: translateX(4px); }
+
+/* ---------- next project ---------- */
+.next .fsec { cursor: pointer; }
+.next .nextlink:hover { color: var(--co); }
+.next .next-pic { width: calc(609 * var(--u) + max(0px, (100vw - 1440px) / 2)); mix-blend-mode: multiply; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1), filter 1.2s; }
+.next .fsec:hover .next-pic { transform: scale(1.03); }
+.next .fsec:hover .nnum { --d: 1.8; }
+.next .nnum, .next .nextlink { white-space: nowrap; }
+
+/* ---------- the reading rail (numbers only), same spot on every project page ---------- */
+.rail {
+  position: fixed; z-index: 40;
+  left: max(calc(48 * var(--u)), calc((100vw - 1440px) / 2 + 48px));
+  top: calc(50vh - 150px);
+  width: 40px;
+  opacity: 0; pointer-events: none; transition: opacity .5s ease;
+}
+.rail.on { opacity: 1; pointer-events: auto; }
+.rail.dark { --ink: var(--paper); --muted: rgba(242, 241, 237, .6); }
+.rail.dark li + li::before { background: rgba(242, 241, 237, .5); }
+.rail.dark li.cur a span { color: #9cc3ea; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.rail li { display: flex; flex-direction: column; align-items: center; }
+.rail li + li::before { content: ""; width: 1px; height: 20px; margin: 6px 0; background: rgba(22, 22, 22, .45); }
+.rail a { display: grid; place-items: center; min-width: 40px; min-height: 2px; text-decoration: none; color: var(--ink); transition: color .3s; }
+.rail a span { font: 500 13px/1 var(--sans); letter-spacing: .3px; transition: font-size .35s cubic-bezier(.2, .8, .2, 1); }
+.rail a i { display: none; width: 16px; height: 2px; background: var(--muted); }
+.rail li.far a span { display: none; }
+.rail li.far a i { display: block; }
+.rail li.cur a span { font: italic 400 26px/1.3 var(--serif); color: var(--ac); }
+.rail li.far a { padding: 4px 0; margin: -4px 0; }
+.rail:hover li.far a span { display: block; color: var(--muted); }
+.rail:hover li.far a i { display: none; }
+.rail a:hover span { color: var(--ac) !important; }
+
+/* ---------- motion ----------
+   html.js is set in the head (skipped for reduced motion), so nothing flashes before it animates.
+   Reveals use the separate translate / scale / rotate properties, which stack on top of each
+   layer's own Figma rotation, so tilted layers keep their tilt. */
+.js .rv { opacity: 0; transition: opacity .9s ease, translate 1.1s cubic-bezier(.2, .8, .2, 1), scale 1.3s cubic-bezier(.2, .8, .2, 1), filter 1.2s ease, rotate 1.2s cubic-bezier(.2, 1.15, .35, 1); }
+html.js .rv.in { opacity: 1; translate: none; scale: none; filter: none; rotate: none; }
+.js .rv-up { translate: 0 22px; }
+.js .rv-pic { translate: 0 14px; transition: opacity .7s ease, translate .9s cubic-bezier(.2, .8, .2, 1); }
+.js .rv-drop { translate: 0 -46px; rotate: 5deg; scale: 1.04; }
+.js .rv-drop.alt { rotate: -5deg; }
+.js .rv-tag { scale: 1.35; transition-duration: .35s, .45s, .5s, .3s, .45s; transition-timing-function: ease, ease, cubic-bezier(.3, 1.5, .4, 1), ease, ease; }
+.js .rv-stamp { scale: 1.7; translate: 0 -10px; transition: opacity .3s ease, scale .55s cubic-bezier(.3, 1.45, .4, 1), translate .55s cubic-bezier(.3, 1.45, .4, 1); }
+.js .rv-rule { opacity: 1; scale: 0 1; transform-origin: 0 50%; transition: scale 1.4s cubic-bezier(.65, 0, .25, 1); }
+.js .rv-bar { opacity: 1; scale: 0 1; transform-origin: 0 50%; transition: scale 1.2s cubic-bezier(.2, .8, .2, 1); }
+.js .rv-words { opacity: 1; }
+.js .rv-words .w { display: inline-block; opacity: 0; translate: 0 .45em; transition: opacity .7s ease, translate .9s cubic-bezier(.2, .8, .2, 1); }
+.js .rv-words.soft .w { translate: 0 .15em; filter: blur(3px); transition: opacity .9s ease, translate .9s ease, filter .9s ease; }
+.js .rv-words.in .w { opacity: 1; translate: none; filter: none; }
+
+/* the How might we band lights up word by word as it scrolls past */
+.hmw .w { opacity: .16; transition: opacity .5s ease; }
+.hmw .w.lit { opacity: 1; }
+
+/* screenshots lean towards the cursor */
+.tilt, .js .tilt.rv { transform: perspective(1100px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) rotate(var(--r)); transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .9s ease, translate 1.1s cubic-bezier(.2, .8, .2, 1), scale 1.3s cubic-bezier(.2, .8, .2, 1), filter 1.2s ease; will-change: transform; }
+
+/* small arrows that keep moving */
+.bob { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 4px; } }
+.nudge { display: inline-block; transition: translate .5s cubic-bezier(.2, .8, .2, 1); }
+.next .fsec:hover .nudge { translate: 14px 0; }
+
+
+/* ---------- pinned card (01): it holds still, fully on screen, while the text beside it scrolls ---------- */
+.pinrail { position: absolute; left: 0; top: calc(var(--ry, 0) * var(--u)); width: 100%; height: calc(var(--rh) * var(--u)); pointer-events: none; }
+.pinbox {
+  position: sticky; pointer-events: auto;
+  margin-top: calc(var(--by) * var(--u)); height: calc(var(--bh) * var(--u));
+  top: calc(64px + (100vh - 64px - var(--bh) * var(--u) * var(--pins, 1)) / 2);
+  transform: scale(var(--pins, 1)); transform-origin: calc(var(--ox) * var(--u)) 0;
+}
+.pinbox > .at { position: absolute; }
+.pinbox > .press { z-index: 0; pointer-events: none; }
+.pinbox > .pic { z-index: 1; }
+.fsec .press { white-space: nowrap; pointer-events: none; }
+.hero .crumb, .hero .scrollcue { z-index: 5; }
+.endpin { top: calc(64px + (100vh - 64px - var(--bh) * var(--u)) / 2); }
+
+/* ---------- next project: the band holds, and the Co-Mic stage opens up to fill the screen ---------- */
+.next { height: calc(686 * var(--u) + 130vh); }
+.next .fsec { position: sticky; top: 64px; height: calc(100vh - 64px) !important; min-height: calc(686 * var(--u)); overflow: visible; }
+.next .next-pic { object-fit: cover; will-change: left, top, width, height; top: 0; height: 100% !important; }
+.next .t, .next .nextlink { transition: color .5s ease; }
+.next.open .t, .next.open .nextlink { color: var(--paper) !important; }
+.next .fsec::after { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(-1 * max(0px, (100vw - 1440px) / 2)); width: 100vw; background: linear-gradient(90deg, rgb(var(--wash, 110 24 8) / .9) 0%, rgb(var(--wash, 110 24 8) / .62) 40%, rgb(var(--wash, 110 24 8) / 0) 72%); mix-blend-mode: multiply; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.next.open .fsec::after { opacity: 1; }
+.next .fsec > .t, .next .fsec > .nextlink, .next .opencue { z-index: 1; }
+.next .nnum { transition: opacity .5s ease; }
+.next.open .nnum { opacity: 0; }
+.next .opencue { position: absolute; left: calc(123 * var(--u)); top: calc(540 * var(--u)); font: 500 13px/1 var(--sans); letter-spacing: .3px; color: var(--paper); opacity: 0; translate: 0 10px; transition: opacity .5s ease, translate .6s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.next.open .opencue { opacity: 1; translate: none; }
+
+.hero-still { position: absolute; display: none; object-fit: cover; mix-blend-mode: multiply; view-transition-name: hero; }
+html.arrive .hero-still { display: block; animation: stillOut .8s ease 1.1s forwards; }
+html.arrive .hero .hero-ht { opacity: 0; animation: htIn .8s ease .9s forwards; }
+@keyframes stillOut { to { opacity: 0; } }
+@keyframes htIn { to { opacity: 1; } }
+::view-transition-group(hero) { animation-duration: .85s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
+.leaving main > :not(.next), .leaving .rail, .leaving .next .t, .leaving .next .nextlink, .leaving .next .opencue { opacity: 0; transition: opacity .35s ease; }
+.fly { position: fixed; z-index: 100; object-fit: cover; pointer-events: none; transition: left .8s cubic-bezier(.6, 0, .2, 1), top .8s cubic-bezier(.6, 0, .2, 1), width .8s cubic-bezier(.6, 0, .2, 1), height .8s cubic-bezier(.6, 0, .2, 1); }
+
+/* ---------- 04 system map: personas wait on the card, each step arrives as you scroll ---------- */
+.mobile-only { display: none; }
+[data-seq] { transition: opacity .6s ease, translate .7s cubic-bezier(.2, .8, .2, 1), scale .6s cubic-bezier(.3, 1.4, .4, 1); }
+.seqwait [data-seq]:not(.on) { opacity: 0 !important; translate: 0 12px; }
+.seqwait img[data-seq]:not(.on) { scale: .6; translate: none; }
+
+/* ---------- the service film: poster with a pulsing play ring; the video loads in place on click ---------- */
+.film { background: #000; overflow: hidden; }
+.film .poster, .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.film .play { position: absolute; inset: 0; width: 100%; height: 100%; background: none; border: 0; padding: 0; cursor: pointer; }
+.film .play span { position: absolute; left: 50%; top: 50%; width: 8.6%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; }
+.film .play span::before, .film .play span::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); animation: ring 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
+.film .play span::after { animation-delay: 1.2s; }
+@keyframes ring { 0% { scale: 1; opacity: .9; } 100% { scale: 2.1; opacity: 0; } }
+.film .play:hover span::before, .film .play:focus-visible span::before { border-color: #fff; }
+.film .poster { transition: scale 1.2s cubic-bezier(.2, .8, .2, 1), filter .6s; }
+.film .play:hover ~ .poster, .film:hover .poster { scale: 1.02; }
+.film.playing .play, .film.playing .poster { display: none; }
+.film .ytlink { position: absolute; left: 50%; bottom: 10%; translate: -50% 0; font: 500 13px/1 var(--sans); letter-spacing: .3px; color: #fff; text-decoration: underline; text-underline-offset: 3px; z-index: 2; }
+
+/* ---------- below 1100px: one reading column ---------- */
+@media (max-width: 1099px) {
+  .fsec { width: auto; height: auto !important; min-height: 0 !important; padding: 0 20px 56px; display: flex; flex-direction: column; gap: 14px; }
+  .fsec > .at { order: var(--o); }
+  .at, .box > .at, .hero .hero-ht { position: relative; left: auto; right: auto; top: auto; width: auto; height: auto; transform: none !important; }
+  .at.t { font-size: max(13px, min(calc(var(--fs) * 1px), calc(var(--fs) * .62px + 6px))); }
+  .pic { width: 100%; height: auto; max-width: min(640px, calc(var(--w) * 1px)); }
+  .tape, .patch, .perf { display: none; }
+  .fsec > .press:not(.hnum):not(.nnum) { font-size: 120px !important; margin-bottom: -30px; }
+  .box { display: flex; flex-direction: column; gap: 10px; }
+  .box.row { flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
+  .box.framed { padding: 22px 18px; }
+  .shape { display: none; }
+  .shape.hr { display: block; width: 100%; margin: 0 0 8px; }
+  .fband[data-step] .fsec { padding-top: 0; }
+  .fband + .fband { margin-top: 24px; }
+
+  .hero .fsec { padding-top: 18px; gap: 12px; }
+  .hero .hnum { font-size: 180px !important; margin: 0 0 -60px -6px; }
+  .hero .hero-ht { order: 2 !important; aspect-ratio: 680 / 934; width: calc(100% + 40px); margin: 6px -20px 6px; max-height: 70vh; }
+  .hero .facts { flex-direction: row; flex-wrap: wrap; gap: 14px 22px; }
+  .hero .facts > .box { gap: 2px; }
+  .card { padding: 22px 16px !important; margin: 10px 0; }
+  .card .guil { display: none; }
+  .card .box { align-items: stretch; }
+  .card .box.row > .box { flex: 1 1 140px; align-items: center; text-align: center; }
+  .card .box.row > .box .pic { max-width: 160px; }
+  .tag { padding: 6px 10px; }
+  .hmw .fsec { padding: 56px 20px; }
+  .flowline { display: none; }
+  .film { aspect-ratio: 1041 / 620; width: calc(100% + 40px) !important; margin: 0 -20px; }
+  .deeper .fsec { gap: 18px; }
+  .deeper .box { align-items: flex-start; }
+  .golink { flex-direction: row !important; gap: 8px !important; }
+  .next .fsec { padding-top: 32px; }
+  .next .next-pic { order: 99 !important; width: calc(100% + 40px) !important; max-width: none; margin: 0 -20px -56px; }
+  .next .nnum { font-size: 140px !important; margin-bottom: -40px; }
+  .rail { display: none; }
+  .hero-still { display: none !important; }
+  .mapcard { display: none !important; }
+  .callnum { display: none !important; }
+  .seqwait [data-seq]:not(.on) { opacity: 1 !important; translate: none; scale: none; }
+  .mobile-only { display: block; }
+  .pinrail { position: static; height: auto; display: contents; }
+  .pinbox { position: static; margin: 0; height: auto; transform: none; display: contents; }
+  .pinbox > .at { position: relative; order: var(--o); }
+  .next { height: auto; }
+  .next .fsec { position: static; height: auto !important; min-height: 0; }
+  .next .opencue { display: none; }
+  .fsec > .box { align-self: stretch; }
+  .tagrow { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .tagrow > .box { flex-direction: row; gap: 8px; flex-wrap: wrap; }
+  .tagrow .tag { padding: 5px 10px; }
+  .legend2 { display: grid !important; grid-template-columns: 34px 1fr; align-items: baseline; gap: 4px 10px !important; }
+  .shape.bar { display: block; height: 12px !important; width: calc(var(--w) / 4.6 * 1%) !important; min-width: 3px; margin-top: -8px; }
+  .deeper .box { align-items: stretch; }
+  .deeper .pic { transform: rotate(var(--rr, 0deg)); max-width: 420px; }
+}
+
+/* the synopsis header only has its bottom rule */
+.cardhead { border-width: 0 0 1px !important; }
+.topline { border-width: 1px 0 0 !important; }
+.mult { mix-blend-mode: multiply; }

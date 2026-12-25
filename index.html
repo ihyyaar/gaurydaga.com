@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaury Daga | Design portfolio</title>
+<meta name="claude:search" content="Portfolio website of a design student, set on textured paper with huge pressed letters and halftone portraits. Scrolling turns the introduction into a passport-style about section, flies through the letter O into a map of experience stamps along a dotted route, then lists three projects and ends with a contact form.">
+<meta name="description" content="Gaury Daga, a third-year digital product design student at BITS Design School, Mumbai. Behavioural, service and product design work.">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (!sessionStorage.getItem('seen')) { document.documentElement.classList.add('first'); sessionStorage.setItem('seen', '1'); } } catch (e) {}</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="./">Gaury Daga</a>
+  <nav aria-label="Main"><ul><li><a href="#about" data-about>About</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</header>
+
+<main>
+  <!-- One stage: the masthead turns into the About passport as you scroll.
+       Coordinates are Figma pixels on the 1440 frame. The portrait and the big word never move:
+       the passport is laid out around them. -->
+  <section class="stage" id="about" aria-label="Introduction and about me">
+    <div class="pin">
+      <!-- behind the stage: the Experience map, seen first through the O of ABOUT ME, then ridden along the route -->
+      <div class="ride" aria-hidden="true">
+        <div class="world">
+          <p class="label" style="left:120px;top:28px">Experience</p>
+          <div class="wrule" style="left:120px;top:52px;width:1272px"></div>
+          <p class="press wword" style="left:102px;top:78px">EXPERIENCE</p>
+          <div class="wlegend" style="left:1192px;top:374px"><p class="legend"><span><i class="o"></i>Experience</span><span><i class="s"></i>Competition</span></p></div>
+          <img class="wguil" src="assets/img/exp/guil.webp" width="1128" height="1065" alt="" style="left:264px;top:416px">
+          <svg class="wroute" width="1440" height="1500" viewBox="0 0 1440 1500">
+            <mask id="routeMask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1700" height="1700"><path class="mp" transform="translate(66.68 383.03)" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/></mask>
+            <image href="assets/img/exp/route.webp" x="8" y="381" width="1432" height="928" mask="url(#routeMask)"/>
+            <path class="geo" transform="translate(66.68 383.03)" fill="none" stroke="none"/>
+          </svg>
+          <ol class="stamps"><li class="st" style="left:86px;top:436px;width:317px;height:307px"><img src="assets/img/exp/st01.webp" width="634" height="614" alt="Stamp 01, experience: Chancellor’s Scholar, BITS Design School, 2024" loading="lazy"></li><li class="st" style="left:415px;top:451px;width:296px;height:324px"><img src="assets/img/exp/st02.webp" width="592" height="648" alt="Stamp 02, experience: Vatsalya, community project, 2025" loading="lazy"></li><li class="st" style="left:732px;top:433px;width:310px;height:308px"><img src="assets/img/exp/st03.webp" width="620" height="616" alt="Stamp 03, experience: Salzburg Global, summer fellow, 2025" loading="lazy"></li><li class="st" style="left:1058px;top:442px;width:355px;height:341px"><img src="assets/img/exp/st04.webp" width="710" height="682" alt="Stamp 04, competition: beOpen Design Equality, UniPass and UniSafe, 2026, finalist" loading="lazy"></li><li class="st" style="left:1080px;top:788px;width:322px;height:307px"><img src="assets/img/exp/st05.webp" width="644" height="614" alt="Stamp 05, experience: AIESEC, team member, Incoming Global Sector, 2026" loading="lazy"></li><li class="st" style="left:602px;top:797px;width:373px;height:326px"><img src="assets/img/exp/st06.webp" width="746" height="652" alt="Stamp 06, competition: Tangram, Ayu, 2026" loading="lazy"></li><li class="st" style="left:120px;top:783px;width:342px;height:325px"><img src="assets/img/exp/st07.webp" width="684" height="650" alt="Stamp 07, experience: Yottix, UX/UI design intern, 2026, 8 weeks" loading="lazy"></li><li class="st" style="left:109px;top:1123px;width:355px;height:309px"><img src="assets/img/exp/st08.webp" width="710" height="618" alt="Stamp 08, competition: yuj UXplorer, ORCA, 2026, finalist" loading="lazy"></li><li class="st" style="left:552px;top:1146px;width:400px;height:344px"><img src="assets/img/exp/st09.webp" width="800" height="688" alt="Stamp 09, competition: Stanford Global Sustainability Challenge, MooCool, 2026, regional finals" loading="lazy"></li><li class="st" style="left:1018px;top:1121px;width:357px;height:360px"><img src="assets/img/exp/st10.webp" width="714" height="720" alt="Stamp 10, competition: Stanford Longevity Design Challenge, Humnava, 2026, submitted" loading="lazy"></li></ol>
+        </div>
+      </div>
+      <div class="sheet" aria-hidden="true"></div>
+      <div class="frame" style="--h:1090">
+      <!-- the ticket stub: everything above the perforation, torn off as you scroll -->
+      <div class="stub at" style="--x:0;--y:0;--w:1440">
+        <p class="caption kicker at t13" style="--x:1108;--y:129">Third-year design student @ bits design school</p>
+        <h1 class="press name at p300" style="--x:64;--y:129" data-stamp="70" data-stamp-delay="1300">GAURY DAGA</h1>
+      </div>
+
+      <h2 class="press word at p300" style="--x:64;--y:129">ABOUT ME</h2>
+      <div class="rl guil at" style="--x:660;--y:390;--w:730" aria-hidden="true"></div>
+
+      <div class="layers at" style="--x:62;--y:324;--w:524" role="img" aria-label="Halftone portrait of Gaury">
+        <img class="yellow" src="assets/img/home/layer-yellow.webp" width="1040" height="1112" alt="">
+        <img class="red" src="assets/img/home/layer-red.webp" width="542" height="580" alt="">
+        <img class="blue" src="assets/img/home/layer-blue.webp" width="1040" height="1112" alt="">
+      </div>
+
+      <div class="perf at" style="--x:24;--y:406;--w:1392" aria-hidden="true"></div>
+      <i class="notch at" style="--x:-14;--y:392" aria-hidden="true"></i>
+      <i class="notch at" style="--x:1426;--y:392" aria-hidden="true"></i>
+
+      <div class="hello statement at t26" style="--x:720;--y:513;--w:580">
+        <p class="one">Hi! I’m <span class="mph" data-to="given">Gaury</span>, a <span class="mph" data-to="occ0">third</span> <span class="mph" data-to="occ1">year</span> <span class="mph" data-to="occ2">design</span> <span class="mph" data-to="occ3">student</span> at <span class="mph" data-to="org0">BITS</span> <span class="mph" data-to="org1">Design</span> <span class="mph" data-to="org2">School.</span></p>
+        <p class="two">I love exploring unfamiliar things, collecting experiences and finding connections between seemingly unrelated ideas, people and places.</p>
+      </div>
+      <p class="cue caption at t13" style="--x:720;--y:790" aria-hidden="true">Scroll ↓</p>
+
+      <img class="photo-m" src="assets/img/home/layer-blue.webp" width="1040" height="1112" alt="Halftone portrait of Gaury in blue ink" loading="lazy">
+      <div class="seal at" style="--x:481;--y:742" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <filter id="sealInk" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/>
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="speck"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="w"/>
+              <feDisplacementMap in="SourceGraphic" in2="w" scale="3" result="rough"/>
+              <feComposite in="rough" in2="speck" operator="in"/>
+            </filter>
+            <path id="sealArc" d="M100 100 m-75 0 a75 75 0 1 1 150 0 a75 75 0 1 1 -150 0"/>
+          </defs>
+          <g filter="url(#sealInk)" fill="currentColor">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="87" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <text font-family="Jost" font-weight="500" font-size="12.5" letter-spacing="2"><textPath href="#sealArc" textLength="462" lengthAdjust="spacing">GAURY DAGA • BITS DESIGN SCHOOL • MUMBAI • 2026 •</textPath></text>
+            <text x="100" y="129" text-anchor="middle" font-family="Anton" font-size="82">G</text>
+          </g>
+        </svg>
+      </div>
+
+      <dl class="fields">
+        <div class="field at" style="--x:720;--y:404;--w:580"><dt>Name</dt><dd><span data-id="given">Gaury</span> <span class="rest">Daga</span></dd></div>
+        <div class="field at" style="--x:720;--y:464;--w:290"><dt>Occupation</dt><dd><span data-id="occ0">Third-</span><span data-id="occ1">year</span> <span data-id="occ2">design</span> <span data-id="occ3">student</span></dd></div>
+        <div class="field at" style="--x:1010;--y:464;--w:290"><dt>Organisation</dt><dd><span data-id="org0">BITS</span> <span data-id="org1">Design</span> <span data-id="org2">School</span></dd></div>
+        <div class="field at" style="--x:720;--y:524;--w:290"><dt>Location</dt><dd>Mumbai</dd></div>
+        <div class="field at" style="--x:1010;--y:524;--w:326"><dt>Open to</dt><dd>Internships &amp; collaborations</dd></div>
+        <div class="field at" style="--x:720;--y:584;--w:290"><dt>Tools</dt><dd>Figma, Adobe Suite</dd></div>
+        <div class="field at" style="--x:1010;--y:584;--w:290"><dt>Languages</dt><dd>English, Hindi</dd></div>
+      </dl>
+
+      <div class="int at t17" style="--x:720;--y:660;--w:600">
+        <span class="label">Interests</span>
+        <div class="txt" data-id="int">
+          <p>I'm a digital product design student, but my interests rarely stay in one lane.</p>
+          <p>While much of my work lives in the digital space, I'm always drawn to exploring beyond it, experimenting with different mediums and following wherever curiosity takes me.</p>
+        </div>
+      </div>
+
+      <div class="mrz at" style="--x:64;--y:950;--w:1312" aria-hidden="true">
+        <p><i>P</i><i>&lt;</i><i>G</i><i>A</i><i>U</i><i>R</i><i>Y</i><i>&lt;</i><i>&lt;</i><i>D</i><i>A</i><i>G</i><i>A</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>D</i><i>E</i><i>S</i><i>I</i><i>G</i><i>N</i><i>&lt;</i><i>S</i><i>T</i><i>U</i><i>D</i><i>E</i><i>N</i><i>T</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>D</i><i>I</i><i>G</i><i>I</i><i>T</i><i>A</i><i>L</i><i>&lt;</i><i>P</i><i>R</i><i>O</i><i>D</i><i>U</i><i>C</i><i>T</i><i>&lt;</i><i>D</i><i>E</i><i>S</i><i>I</i><i>G</i><i>N</i><i>&lt;</i><i>&lt;</i></p>
+        <p><i>B</i><i>I</i><i>T</i><i>S</i><i>&lt;</i><i>D</i><i>E</i><i>S</i><i>I</i><i>G</i><i>N</i><i>&lt;</i><i>S</i><i>C</i><i>H</i><i>O</i><i>O</i><i>L</i><i>&lt;</i><i>M</i><i>U</i><i>M</i><i>B</i><i>A</i><i>I</i><i>&lt;</i><i>S</i><i>E</i><i>R</i><i>V</i><i>I</i><i>C</i><i>E</i><i>&lt;</i><i>D</i><i>E</i><i>S</i><i>I</i><i>G</i><i>N</i><i>&lt;</i><i>S</i><i>Y</i><i>S</i><i>T</i><i>E</i><i>M</i><i>S</i><i>&lt;</i><i>D</i><i>E</i><i>S</i><i>I</i><i>G</i><i>N</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i><i>&lt;</i></p>
+      </div>
+
+      <div class="links at" style="--x:64;--y:1040">
+        <a class="link down t13" href="#cv" data-todo="cv">Download CV (PDF) <span>↓</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Experience on phones and small screens: the stamps in order, no ride. On larger screens it lives inside the stage above. -->
+  <section class="exp-m" aria-labelledby="exp-word">
+    <p class="label">Experience</p>
+    <h2 class="press" id="exp-word" data-stamp="80">EXPERIENCE</h2>
+    <p class="legend"><span><i class="o"></i>Experience</span><span><i class="s"></i>Competition</span></p>
+    <ol class="mstamps"><li><img src="assets/img/exp/st01.webp" width="634" height="614" alt="Stamp 01, experience: Chancellor’s Scholar, BITS Design School, 2024" loading="lazy"></li><li><img src="assets/img/exp/st02.webp" width="592" height="648" alt="Stamp 02, experience: Vatsalya, community project, 2025" loading="lazy"></li><li><img src="assets/img/exp/st03.webp" width="620" height="616" alt="Stamp 03, experience: Salzburg Global, summer fellow, 2025" loading="lazy"></li><li><img src="assets/img/exp/st04.webp" width="710" height="682" alt="Stamp 04, competition: beOpen Design Equality, UniPass and UniSafe, 2026, finalist" loading="lazy"></li><li><img src="assets/img/exp/st05.webp" width="644" height="614" alt="Stamp 05, experience: AIESEC, team member, Incoming Global Sector, 2026" loading="lazy"></li><li><img src="assets/img/exp/st06.webp" width="746" height="652" alt="Stamp 06, competition: Tangram, Ayu, 2026" loading="lazy"></li><li><img src="assets/img/exp/st07.webp" width="684" height="650" alt="Stamp 07, experience: Yottix, UX/UI design intern, 2026, 8 weeks" loading="lazy"></li><li><img src="assets/img/exp/st08.webp" width="710" height="618" alt="Stamp 08, competition: yuj UXplorer, ORCA, 2026, finalist" loading="lazy"></li><li><img src="assets/img/exp/st09.webp" width="800" height="688" alt="Stamp 09, competition: Stanford Global Sustainability Challenge, MooCool, 2026, regional finals" loading="lazy"></li><li><img src="assets/img/exp/st10.webp" width="714" height="720" alt="Stamp 10, competition: Stanford Longevity Design Challenge, Humnava, 2026, submitted" loading="lazy"></li></ol>
+  </section>
+  <!-- screen readers get the Experience list here on every screen size -->
+  <section class="sr-only" aria-label="Experience">
+    <ol><li>01, experience: Chancellor’s Scholar, BITS Design School, 2024</li><li>02, experience: Vatsalya, community project, 2025</li><li>03, experience: Salzburg Global, summer fellow, 2025</li><li>04, competition: beOpen Design Equality, UniPass and UniSafe, 2026, finalist</li><li>05, experience: AIESEC, team member, Incoming Global Sector, 2026</li><li>06, competition: Tangram, Ayu, 2026</li><li>07, experience: Yottix, UX/UI design intern, 2026, 8 weeks</li><li>08, competition: yuj UXplorer, ORCA, 2026, finalist</li><li>09, competition: Stanford Global Sustainability Challenge, MooCool, 2026, regional finals</li><li>10, competition: Stanford Longevity Design Challenge, Humnava, 2026, submitted</li></ol>
+  </section>
+
+  <a class="skip" href="#work" aria-label="Skip to the work">
+    <span class="tk"><span class="tk-w">SKIP TO WORK</span></span>
+    <span class="tk-stub" aria-hidden="true"><span class="tk-a">↓</span></span>
+  </a>
+
+  <section class="sec work" id="work" aria-labelledby="work-word">
+    <div class="shead frame" style="--h:340">
+      <p class="label at t13" style="--x:120;--y:28">Work | three projects</p>
+      <div class="rule at" style="--x:120;--y:52;--w:1272"></div>
+      <h2 class="press at p300" style="--x:102;--y:78" id="work-word" data-stamp="80">WORK</h2>
+    </div>
+    <div class="prows">
+      <a class="prow" href="floorum/">
+        <span class="press num" aria-hidden="true">01</span>
+        <span class="ph"><canvas data-ht="assets/img/ht/fl.json" aria-hidden="true"></canvas></span>
+        <span class="info"><h3>Floorum</h3><span class="desc">A forum that gives students the floor.</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="prow" href="co-mic/">
+        <span class="press num" aria-hidden="true">02</span>
+        <span class="ph"><canvas data-ht="assets/img/ht/co.json" aria-hidden="true"></canvas></span>
+        <span class="info"><h3>Co-Mic</h3><span class="desc">A platform for emerging and aspiring stand-up comedians.</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+      <a class="prow" href="humnava/">
+        <span class="press num" aria-hidden="true">03</span>
+        <span class="ph"><canvas data-ht="assets/img/ht/hu.json" aria-hidden="true"></canvas></span>
+        <span class="info"><h3>Humnava</h3><span class="desc">A robotic solution for social connection among Alzheimer’s patients.</span></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact" aria-labelledby="contact-word">
+    <div class="frame cframe" style="--h:880">
+      <p class="label at t13" style="--x:120;--y:28">Contact</p>
+      <div class="rule at" style="--x:120;--y:52;--w:1272"></div>
+      <h2 class="press at p300" style="--x:102;--y:78" id="contact-word" data-stamp="80">CONTACT</h2>
+      <p class="talk at" style="--x:120;--y:279">Let’s talk</p>
+      <p class="cintro at" style="--x:120;--y:361;--w:563">Feel free to reach out for collaborations, discussion or queries!</p>
+
+      <!-- the form posts to /api/contact (a Vercel function), which emails it to Gaury; her address never appears on the page -->
+      <form class="cform at" id="cform" style="--x:796;--y:362;--w:573" action="/api/contact" method="post" novalidate>
+        <div class="cf"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div class="cf"><label for="cf-org">Organisation</label><input id="cf-org" name="organisation" type="text" autocomplete="organization" maxlength="160"></div>
+        <div class="cf"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+        <div class="cf"><label for="cf-msg">Purpose</label><textarea id="cf-msg" name="message" rows="5" required maxlength="4000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="cf-web">Leave this empty</label><input id="cf-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="sendbtn" type="submit">Send</button>
+        <p class="cstatus" role="status" aria-live="polite"></p>
+        <div class="sent" aria-hidden="true"><span>RECEIVED</span></div>
+      </form>
+
+      <p class="links at" style="--x:120;--y:826"><a class="link t13" href="https://www.linkedin.com/in/gaury-daga-38a353328/" target="_blank" rel="noopener">LinkedIn <span>→</span></a><a class="link t13" href="#cv" data-todo="cv">CV (PDF) <span>→</span></a></p>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/vendor/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/halftone.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

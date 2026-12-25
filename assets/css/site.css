@@ -1,0 +1,135 @@
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/*-OFL.txt) */
+@font-face { font-family: "Anton"; src: url(../fonts/anton-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Libre Bodoni"; src: url(../fonts/libre-bodoni-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libre Bodoni"; src: url(../fonts/libre-bodoni-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Libre Bodoni"; src: url(../fonts/libre-bodoni-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* Gaury Daga portfolio — shared styles
+   Tokens come from the Figma file (paper, ink, project colours, type scale). */
+
+@property --d { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:root {
+  --paper: #f2f1ed;
+  --card: #f8f7f3;
+  --ink: #161616;
+  --muted: #5e5b55;
+  --rule: #d9d6ce;
+  --press: #e0dfd9;
+  --red: #b5301a;
+  --blue: #245f98;
+  --fl: #336fa8;
+  --co: #e2441f;
+  --hu: #6c4921;
+  --accent: var(--blue);
+
+  --sans: "Jost", system-ui, sans-serif;
+  --serif: "Libre Bodoni", Georgia, serif;
+  --num: "Anton", Impact, sans-serif;
+
+  --gutter: clamp(16px, 8.33vw, 120px);
+  /* one Figma pixel at the 1440 frame, so desktop layouts keep the file's proportions */
+  --u: calc(min(100vw, 1440px) / 1440);
+  --lx: 1;
+  --ly: 1;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  /* the paper stays still behind everything, so nothing in the background shifts as you scroll */
+  background: var(--paper) url(../img/paper.jpg) repeat fixed;
+  background-size: 600px;
+  color: var(--ink);
+  font: 17px/1.55 var(--sans);
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- type ---------- */
+.label { font: 500 13px/1 var(--sans); letter-spacing: .3px; }
+.caption { font: 400 13px/1.35 var(--sans); }
+.body-s { font: 400 15px/1.6 var(--sans); }
+.statement { font: italic 400 clamp(20px, 1.8vw, 26px)/1.3 var(--serif); }
+.name-s { font: 500 clamp(24px, 2.1vw, 30px)/1.15 var(--serif); }
+.name-l { font: 500 clamp(36px, 4vw, 58px)/1.05 var(--serif); }
+.name-xl { font: 500 clamp(56px, 8.3vw, 120px)/1 var(--serif); }
+
+/* Pressed (blind emboss) type. The light direction (--lx, --ly) follows the cursor;
+   --d is the depth, animated when a word is stamped in. */
+.press, .press .ch {
+  font-family: var(--num);
+  font-weight: 400;
+  color: var(--press);
+  line-height: .8;
+  text-shadow:
+    calc(var(--lx) * 1.5px) calc(var(--ly) * 2px) 1px rgba(255, 255, 255, .9),
+    calc(var(--lx) * -1px * var(--d)) calc(var(--ly) * -1px * var(--d)) calc(1px * var(--d)) rgba(23, 20, 15, .2),
+    calc(var(--lx) * 2px * var(--d)) calc(var(--ly) * 3px * var(--d)) calc(4px * var(--d)) rgba(23, 20, 15, .07);
+}
+.press .ch { display: inline-block; transform-origin: 50% 85%; }
+.press.stamped .ch { animation: stamp .75s cubic-bezier(.3, .9, .3, 1) both; }
+.press.pending .ch { opacity: 0; }
+@keyframes stamp {
+  0%   { opacity: 0; transform: translateY(-.3em) scale(1.3); --d: 7; }
+  45%  { opacity: 1; }
+  70%  { transform: translateY(.02em) scale(.97); --d: .15; }
+  100% { transform: none; --d: 1; }
+}
+
+/* ---------- layout ---------- */
+.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: var(--gutter); }
+.rule { height: 1px; background: var(--ink); border: 0; margin: 0; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding-inline: clamp(16px, 3.33vw, 48px);
+  /* same paper as the page, so the bar disappears into it like the Figma nav */
+  background: var(--paper) url(../img/paper.jpg) repeat fixed;
+  background-size: 600px;
+}
+.nav .mark { font: 500 14px/1 var(--sans); letter-spacing: 3px; text-transform: uppercase; text-decoration: none; }
+.nav ul { list-style: none; display: flex; gap: clamp(18px, 3vw, 40px); margin: 0; padding: 0; }
+.nav a { text-decoration: none; }
+.nav ul a { font: 500 13px/1 var(--sans); letter-spacing: .3px; padding: 14px 0; }
+.nav ul a:hover { color: var(--accent); }
+
+/* ---------- links ---------- */
+.link { font: 500 13px/1 var(--sans); letter-spacing: .3px; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 10px; align-items: center; padding: 12px 0; }
+.link span { text-decoration: none; display: inline-block; transition: transform .35s; }
+.link:hover span { transform: translate(3px, 0); }
+.link.down:hover span { transform: translate(0, 3px); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 40px; }
+
+/* ---------- section head (label, rule, pressed word) ---------- */
+.shead { padding-top: 0; }
+.shead .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 22px 0 14px; border-bottom: 1px solid var(--ink); }
+.shead .word { font-size: clamp(88px, 20.8vw, 300px); letter-spacing: -.01em; margin: clamp(14px, 1.8vw, 26px) 0 0 -.03em; white-space: nowrap; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .press.pending .ch { opacity: 1; }
+}
+
+/* ---------- rise on reach ---------- */
+.rise { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
+.rise.in { opacity: 1; transform: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- moving between pages: a soft crossfade instead of a hard cut (browsers that support it) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
